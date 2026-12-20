@@ -1,23 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
+import MobileMenu from "./mobile-menu";
+import LanguageSwitch from "./language-switch";
 
-const navItems = [
-  ["الرئيسية", "/"],
-  ["الفرص", "/opportunities"],
-  ["الأكاديمية", "/academy"],
-  ["مركز اللغات", "/languages"],
-  ["نماذج التقديم", "/career"],
-  ["الباحثون", "/research"],
-  ["حسابي", "/account"],
-];
+import {mainNavigation} from "@/lib/main-navigation";
+import NavigationItems from "./navigation-items";
 
-export default function SiteHeader() {
+export default function SiteHeader({pathname,search}) {
+  const sections=mainNavigation();
   return (
     <>
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>منصة ليبية للفرص والتعليم والتأهيل والبحث العلمي</span>
-          <span>Discover · Learn · Prepare · Apply</span>
+          <span>منصة عربية للفرص والتعلّم، انطلقت من ليبيا</span>
+          <LanguageSwitch pathname={pathname} search={search} />
         </div>
       </div>
       <header className="site-header">
@@ -26,19 +22,9 @@ export default function SiteHeader() {
             <Image src="/brand/mutaah-logo.png" alt="شعار متاح MUTAAH" width={420} height={420} priority />
           </Link>
           <nav className="desktop-nav" aria-label="القائمة الرئيسية">
-            {navItems.map(([label, href]) => (
-              <Link href={href} key={href}>{label}</Link>
-            ))}
+            <NavigationItems sections={sections}/>
           </nav>
-          <Link href="/account" className="header-cta">حسابي <span aria-hidden="true">←</span></Link>
-          <details className="mobile-menu">
-            <summary aria-label="فتح القائمة"><span></span><span></span><span></span></summary>
-            <nav aria-label="قائمة الهاتف">
-              {navItems.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
-              <Link href="/about">عن متاح</Link>
-              <Link href="/contact">تواصل معنا</Link>
-            </nav>
-          </details>
+          <MobileMenu sections={sections}/>
         </div>
       </header>
     </>
